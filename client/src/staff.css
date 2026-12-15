@@ -1,0 +1,64 @@
+/* ============ COACHING STAFF + PLAYER LEADERBOARDS — uses the Neo Brutalism variables from styles.css ============ */
+.staff-page { max-width: 1280px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+.staff-page > .staff-banner { grid-column: 1 / -1; }
+@media (max-width: 900px) { .staff-page { grid-template-columns: minmax(0, 1fr); } }
+.staff-banner { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: center; }
+@media (max-width: 700px) { .staff-banner { grid-template-columns: minmax(0, 1fr); } }
+.coach-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.coach-list { display: grid; gap: .4rem; }
+.coach-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; gap: .6rem; align-items: center;
+  border: var(--b); background: var(--card); padding: .45rem .6rem; box-shadow: var(--sh-sm); }
+.coach-row.taken { opacity: .62; box-shadow: none; }
+.coach-row.mine { opacity: 1; background: var(--mint); box-shadow: var(--sh-sm); }
+.cr-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; min-width: 0; }
+.cr-name small { flex-basis: 100%; }
+.cr-boost { font-size: .8rem; white-space: nowrap; }
+.cr-fee { font-weight: 700; white-space: nowrap; }
+.cr-act { display: inline-flex; gap: .3rem; align-items: center; justify-content: flex-end; min-width: 4.5rem; }
+@media (max-width: 560px) {
+  .coach-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .cr-boost { grid-column: 1 / 2; }
+}
+.staff-card h3 { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.staff-budget { margin: .4rem 0 .8rem; }
+.staff-budget p { margin: .35rem 0 .1rem; }
+.sb-bar { height: 12px; border: var(--b); background: var(--paper); position: relative; overflow: hidden; }
+.sb-bar i { position: absolute; inset: 0 auto 0 0; background: var(--yellow); }
+.staff-slots { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; gap: .45rem; }
+.staff-slot { display: flex; align-items: center; gap: .6rem; border: var(--b); padding: .45rem .55rem; background: var(--card); }
+.staff-slot.vacant { border-style: dashed; background: transparent; }
+.staff-slot.filled { box-shadow: var(--sh-sm); }
+.staff-slots.compact .staff-slot { padding: .3rem .45rem; }
+.ss-icon { font-size: 1.35rem; line-height: 1; }
+.ss-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ss-main small { text-transform: uppercase; letter-spacing: .04em; font-size: .7rem; }
+.ss-meta { font-family: var(--mono); font-size: .78rem; }
+.ss-flag { font-weight: 400; }
+.staff-card .btn-block + .btn-block { margin-top: .5rem; }
+.staff-card > small { display: block; margin-top: .6rem; }
+.xi-breakdown { margin: .3rem 0 .5rem; font-size: .85rem; }
+.xi-reserves-title { margin: .8rem 0 .3rem; }
+.xi-order.xi-reserves { opacity: .85; }
+/* ---------- leaderboards ---------- */
+.lb-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.lb-card { border: var(--b); background: var(--card); box-shadow: var(--sh-sm); padding: .7rem .8rem; min-width: 0; }
+.lb-card h3 { margin-bottom: .2rem; }
+.lb-cap { display: block; margin-bottom: .4rem; }
+.lb-runs { border-top: 8px solid var(--coral); }
+.lb-wickets { border-top: 8px solid var(--lav); }
+.lb-dots { border-top: 8px solid var(--ink); }
+.lb-catches { border-top: 8px solid var(--sky); }
+.lb-emerging { border-top: 8px solid var(--mint); }
+.lb-striker { border-top: 8px solid var(--pink); }
+.lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.lb-row { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto auto; gap: .5rem; align-items: center;
+  padding: .3rem .35rem; border: 2px solid transparent; cursor: pointer; }
+.lb-row:hover, .lb-row:focus-visible { border-color: var(--ink); outline: none; }
+.lb-row.lb-top { background: var(--yellow); border-color: var(--ink); }
+.lb-rank { font-family: var(--head); text-align: center; }
+.lb-who { display: flex; flex-direction: column; min-width: 0; }
+.lb-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-val { white-space: nowrap; text-align: right; }
+.lb-val small { font-size: .7rem; }
